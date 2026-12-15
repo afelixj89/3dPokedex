@@ -3,7 +3,7 @@ import Hero from "./components/Hero";
 
 const App = () => {
   return (
-    <main className="flex justify-center items-center h-screen bg-black">
+    <main className="h-screen bg-black">
       <Hero />
     </main>
   );

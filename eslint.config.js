@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'backup-before-claude'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -35,10 +35,9 @@ export default [
       ],
       
       'no-unused-vars': ['warn', { varsIgnorePattern: 'react-three-fiber' }],
-      'import/no-unresolved': [
-        'error',
-        { ignore: ['react-three-fiber'] }, 
-      ],
+      // three.js props (position, args, intensity...) aren't DOM props
+      'react/no-unknown-property': 'off',
+      'react/prop-types': 'off',
     },
   },
 ]

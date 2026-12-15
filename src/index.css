@@ -6,11 +6,11 @@ html,
 body,
 main,
 #root {
-  height: 100vh;
+  height: 100%;
   margin: 0;
   padding: 0;
+  overflow: hidden;
 }
-
 
 @keyframes cloudMovement {
   0% {
@@ -25,15 +25,23 @@ main,
 }
 
 .hero-section {
-  background-image: url('/assets/background.jpg');
+  background-image: url("/assets/background.jpg");
   background-size: cover;
   background-position: 0 0;
-  animation: cloudMovement 30s linear infinite; /* 30s for full loop, adjust as needed */
+  animation: cloudMovement 30s linear infinite;
+}
+
+/* Fonts live in /public/assets, so they're referenced from the site root */
+@font-face {
+  font-family: "Pokemon";
+  src: url("/assets/pokemon.ttf") format("truetype");
+  font-display: swap;
 }
 
 @font-face {
-  font-family: "Pokemon";
-  src: url("./assets/pokemon.ttf") format("truetype");
+  font-family: "Pokemon Classic";
+  src: url("/assets/pokemon.ttf") format("truetype");
+  font-display: swap;
 }
 
 html {
